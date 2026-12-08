@@ -24,6 +24,30 @@
           "value": "该幂级数由自指方程隐式定义，而第三次复合迭代从二次项起的所有系数模 8 都由四个余数确定。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero and degree one are outside the conjecture. Degrees 2, 3, 4, 5 give 3, 1, 7, 5 respectively. Degree 6 returns to 3.",
+        "correspondence": {
+          "conclusion": "The difference between the degree-n coefficient of the third iterate and the residue indexed by (n−2) mod 4 is divisible by 8.",
+          "correspondence": "Mathlib substitution agrees with formal composition at zero constant coefficient. Divisibility of the integer difference is the stated congruence, and the final branch of the residue expression corresponds to index 3.",
+          "definitions": "The series is in Z[[X]], with constant coefficient zero. The compositional identity is X and each step substitutes A into the previous iterate. The fourth and fifth iterates are multiplied as series.",
+          "hypotheses": "The Lean fixed point and its constant-coefficient equation encode the source definition. The coefficient assertion applies to each natural n with 1 < n.",
+          "reviewer": "site-review-4KWakQ0Lz-CzOKkZN4mAkPSHWv2FnyMQ3dh5TuASKLA",
+          "scope": "The complete third %C conjecture in revision 19. The other iterate comments concern separate propositions.",
+          "source_statement": "OEIS A396798 revision 19, third %C conjecture. The first %F line and formula (1.a) specify the series and its iteration."
+        },
+        "dependencies": "The frozen target imports Mathlib.RingTheory.PowerSeries.Substitution under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The separately compiled proof uses the pinned TrureTuring third-iterate result.",
+        "domains": "The series and the coefficient differences are integral. The degree and composition counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "36887e6b895a9ae45f4e50799acde3fb2768cc62048732a33e1330347c18f62d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fbe8e2c08734d6573f3d5a3e38f79494e84a7bbd5234722910bf62d8728bea6a"
+        },
+        "nonvacuity": "For r = 4, Goyal's Lemma 4.1 gives the unique normalized integral solution. The fixed-point equation and zero constant term force linear coefficient one. Independent Lean compilation also checks existence and uniqueness for the exact frozen definitions.",
+        "preparer": "site-publication-eb16626478f99c22950a33358e18ae2e91497bfd",
+        "reviewer": "site-review-4KWakQ0Lz-CzOKkZN4mAkPSHWv2FnyMQ3dh5TuASKLA",
+        "source_sha256": "7eb2b656be7b4317443da13cbe7c8beaabf558a701b390713a18ac198870e459",
+        "target_digest": "b0eac1b30ab6412c3d3aff1a0edab3d7ec28c919ce6602c7c73e377b50ce1618"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "eb16626478f99c22950a33358e18ae2e91497bfd",
         "sha256": "7eb2b656be7b4317443da13cbe7c8beaabf558a701b390713a18ac198870e459"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b0eac1b30ab6412c3d3aff1a0edab3d7ec28c919ce6602c7c73e377b50ce1618"
     }
   }

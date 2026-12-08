@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-constant iterates have product of order at least two, so the equation forces constant coefficient zero and linear coefficient one.",
+      "clause": "fixed-series",
+      "conclusion": "The hypotheses pick out precisely the source series.",
+      "definitions": "The ordinary generating series starts at degree one. The product is the product of the fourth and fifth compositional iterates.",
+      "dependencies": "Mathlib formal power series and substitution. The independent audit compiles the existence and uniqueness theorem against the frozen target.",
+      "hypotheses": "Constant coefficient zero and the fixed-point equation.",
+      "nonvacuity": "For r = 4, Goyal's Lemma 4.1 gives the unique normalized integral solution. The fixed-point equation and zero constant term force linear coefficient one. Independent Lean compilation also checks existence and uniqueness for the exact frozen definitions.",
+      "quantifiers": "For every integral formal power series satisfying both displayed hypotheses.",
+      "scope_and_credit": "OEIS revision 19 opening %F line and (1.a). Existence and uniqueness follow from Goyal's Lemma 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Step zero is the compositional identity. Each iterate again has zero constant coefficient.",
+      "clause": "composition",
+      "conclusion": "The recursion gives A at step one and A composed three times at step three.",
+      "definitions": "X at zero, then substitution of A into the previous iterate.",
+      "dependencies": "PowerSeries.subst from the pinned Mathlib environment.",
+      "hypotheses": "The source series has constant coefficient zero, so this substitution realizes formal composition.",
+      "nonvacuity": "Compositions exist degree by degree because the inner series vanishes at zero.",
+      "quantifiers": "Every natural iteration count has a value by recursion.",
+      "scope_and_credit": "The opening %F line defines the iteration convention. Goyal uses the same convention for nonnegative iterates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero and degree one are outside the conjecture. Degrees 2, 3, 4, 5 give 3, 1, 7, 5 respectively. Degree 6 returns to 3.",
+      "clause": "third-iterate-period",
+      "conclusion": "The coefficient is congruent modulo 8 to 3, 1, 7 or 5 at indices 0, 1, 2 or 3, respectively.",
+      "definitions": "The coefficient of the third compositional iterate and the index (n−2) mod 4 in the displayed block.",
+      "dependencies": "Goyal's formula at k = 3 has alternating base values 3 and 1, with a shift of 4 at n congruent to 0 or 1 modulo 4. The separately built Lean proof derives the result via the fifth iterate and the eighth-iterate identity.",
+      "hypotheses": "The source normalization and fixed-point equation both apply.",
+      "nonvacuity": "For r = 4, Goyal's Lemma 4.1 gives the unique normalized integral solution. The fixed-point equation and zero constant term force linear coefficient one. Independent Lean compilation also checks existence and uniqueness for the exact frozen definitions.",
+      "quantifiers": "For each n in the natural numbers such that 1 < n.",
+      "scope_and_credit": "Paul D. Hanna posed the third conjecture in OEIS A396798 in 2026. Corollary 3.2 on page 7 of Dev D. Goyal's October 2026 preprint gives the written solution, with its proof in section 4.4. The preprint credits GPT-6 with the proof and Lean formalization and Claude Opus 5.5 with verification and the published text. The distinct TrureTuring solution is IterateProductFourFiveThirdModEight.result at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fbe8e2c08734d6573f3d5a3e38f79494e84a7bbd5234722910bf62d8728bea6a",
+  "repository": "lean4human/L4H-20261208-033105-C9EB-OEISA396798ThirdIterateModEight",
+  "reviewer_operation": "site-review-4KWakQ0Lz-CzOKkZN4mAkPSHWv2FnyMQ3dh5TuASKLA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes Hanna's entire third %C conjecture and the defining equation from the first %F line and (1.a). Its Lean target supplies the correct ring, normalization, composition, iterate number, residue alignment and universal degree bound. Existence and uniqueness identify universal quantification over the fixed points with the single source series. Goyal's Corollary 3.2 and section 4.4 prove the exact clause. The independently rebuilt TrureTuring result and adapter prove the same proposition.",
+  "source_digest": "7eb2b656be7b4317443da13cbe7c8beaabf558a701b390713a18ac198870e459",
+  "target_id": "proposition"
+}

@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-033105-C9EB-OEISA396798ThirdIterateModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(A(X)\\in\\mathbb Z[[X]]\\) be the series with zero constant term satisfying\n\\[\nA=X+A^{\\circ 4}A^{\\circ 5}.\n\\]\nHere \\(A^{\\circ 0}=X\\) and \\(A^{\\circ(k+1)}=A^{\\circ k}\\circ A\\), where \\(F\\circ G=F(G(X))\\). The product on the right is ordinary multiplication of formal power series.\n\nProve that the residues modulo \\(8\\) of \\([X^n]A^{\\circ 3}\\) for \\(n>1\\) repeat \\(3,1,7,5\\), starting at \\(n=2\\). Equivalently, for every natural number \\(n\\ge 2\\),\n\\[\n[X^n]A^{\\circ 3}\\equiv\n\\begin{cases}\n3 & (n-2)\\bmod 4=0,\\\\\n1 & (n-2)\\bmod 4=1,\\\\\n7 & (n-2)\\bmod 4=2,\\\\\n5 & (n-2)\\bmod 4=3\n\\end{cases}\n\\pmod 8.\n\\]",
+          "title": "Coefficients of the third compositional iterate of OEIS A396798 modulo 8",
+          "value": "A block of four residues determines the coefficient of every degree at least two in the third iterate modulo 8, despite the implicit power-series definition."
+        },
+        "zh": {
+          "statement": "设 \\(A(X)\\in\\mathbb Z[[X]]\\) 是常数项为零且满足下式的形式幂级数\n\\[\nA=X+A^{\\circ 4}A^{\\circ 5}.\n\\]\n定义 \\(A^{\\circ 0}=X\\) 和 \\(A^{\\circ(k+1)}=A^{\\circ k}\\circ A\\)，其中 \\(F\\circ G=F(G(X))\\)。等式右侧两项使用普通形式幂级数乘法。\n\n证明对 \\(n>1\\)，第三次复合迭代的系数 \\([X^n]A^{\\circ 3}\\) 模 \\(8\\) 的余数从 \\(n=2\\) 起依次重复 \\(3,1,7,5\\)。等价地，对每个自然数 \\(n\\ge 2\\)，有\n\\[\n[X^n]A^{\\circ 3}\\equiv\n\\begin{cases}\n3 & (n-2)\\bmod 4=0,\\\\\n1 & (n-2)\\bmod 4=1,\\\\\n7 & (n-2)\\bmod 4=2,\\\\\n5 & (n-2)\\bmod 4=3\n\\end{cases}\n\\pmod 8.\n\\]",
+          "title": "OEIS A396798 第三次复合迭代的系数模 8",
+          "value": "该幂级数由自指方程隐式定义，而第三次复合迭代从二次项起的所有系数模 8 都由四个余数确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396798, revision 19, third %C conjecture on A^3(x). The opening %F line and %F (1.a) give the series and iteration convention.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed this third-iterate conjecture in OEIS A396798 in 2026. Dev D. Goyal's October 2026 preprint gives the written solution in Corollary 3.2, including the third iterate. Its author statement credits GPT-6 with finding the proof and writing its Lean formalization and credits Claude Opus 5.5 with checking the work and preparing the published text. The pinned TrureTuring Lean result derives the third-iterate congruence via the fifth iterate and the eighth-iterate identity. The Lean4Human adapter relates the displayed fixed-point equation to the canonical series used in that result.",
+        "revision": "eb16626478f99c22950a33358e18ae2e91497bfd",
+        "sha256": "7eb2b656be7b4317443da13cbe7c8beaabf558a701b390713a18ac198870e459"
+      },
+      "state": "preparing",
+      "target_digest": "b0eac1b30ab6412c3d3aff1a0edab3d7ec28c919ce6602c7c73e377b50ce1618"
+    }
+  }
 }
